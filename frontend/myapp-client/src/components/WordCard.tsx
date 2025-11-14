@@ -27,11 +27,11 @@ const WordCard: React.FC<WordCardProps> = ({
     );
   }
 
-  // Destructuration des propri�t�s du mot pour un code plus lisible
+  // Destructuration des propriétés du mot pour un code plus lisible
   const { id, sourceText, sourceLanguage, targetText, targetLanguage } = word;
 
   /**
-   * Gestionnaire pour l'�dition du mot
+   * Gestionnaire pour l'édition du mot
    */
   const handleEdit = (): void => {
     if (onEdit) {

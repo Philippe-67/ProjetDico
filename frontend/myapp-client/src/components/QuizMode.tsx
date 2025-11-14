@@ -58,16 +58,19 @@ const QuizMode: React.FC<QuizModeProps> = ({ words, onComplete, onExit }) => {
   const handleOptionClick = (index: number) => {
     if (showAnswer) return;
     setSelectedOption(index);
-  };
-
-  const checkAnswer = () => {
-    if (selectedOption === null) return;
     
-    const isCorrect = options[selectedOption].isCorrect;
+    // Vérification automatique dès la sélection
+    const isCorrect = options[index].isCorrect;
     if (isCorrect) {
       setScore(score + 1);
     }
     setShowAnswer(true);
+    
+    // Timer automatique pour passer au mot suivant
+    const delay = isCorrect ? 1500 : 2500; // 1.5s si correct, 2.5s si incorrect
+    setTimeout(() => {
+      nextWord();
+    }, delay);
   };
 
   const nextWord = () => {
@@ -96,6 +99,18 @@ const QuizMode: React.FC<QuizModeProps> = ({ words, onComplete, onExit }) => {
           <div className="source-word">
             <span className="language-badge">{currentWord.sourceLanguage}</span>
             <h3>{currentWord.sourceText}</h3>
+            {showAnswer && (
+              <div style={{ 
+                marginTop: '1rem', 
+                padding: '0.5rem 1rem', 
+                backgroundColor: '#e8f5e8', 
+                borderRadius: '6px',
+                border: '1px solid #4caf50'
+              }}>
+                <span className="language-badge" style={{ backgroundColor: '#4caf50' }}>{currentWord.targetLanguage}</span>
+                <strong style={{ color: '#2e7d32', marginLeft: '0.5rem' }}>{currentWord.targetText}</strong>
+              </div>
+            )}
           </div>
           <p>Quelle est la traduction de ce mot ?</p>
         </div>
@@ -108,27 +123,27 @@ const QuizMode: React.FC<QuizModeProps> = ({ words, onComplete, onExit }) => {
                          ${showAnswer ? (option.isCorrect ? 'correct' : selectedOption === index ? 'incorrect' : '') : ''}`}
               onClick={() => handleOptionClick(index)}
               disabled={showAnswer}
+              style={{ position: 'relative' }}
             >
               {option.text}
+              {showAnswer && selectedOption === index && !option.isCorrect && (
+                <span style={{
+                  position: 'absolute',
+                  top: '50%',
+                  right: '10px',
+                  transform: 'translateY(-50%)',
+                  color: 'red',
+                  fontSize: '1.5rem',
+                  fontWeight: 'bold'
+                }}>
+                  ✗
+                </span>
+              )}
             </button>
           ))}
         </div>
 
-        <div className="action-buttons">
-          {!showAnswer ? (
-            <button 
-              className="check-btn" 
-              onClick={checkAnswer} 
-              disabled={selectedOption === null}
-            >
-              Vérifier
-            </button>
-          ) : (
-            <button className="next-btn" onClick={nextWord}>
-              {currentIndex < words.length - 1 ? 'Suivant' : 'Terminer'}
-            </button>
-          )}
-        </div>
+
 
         <div className="score">Score : {score} / {currentIndex + (showAnswer ? 1 : 0)}</div>
       </div>

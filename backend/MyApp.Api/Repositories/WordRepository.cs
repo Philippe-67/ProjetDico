@@ -14,19 +14,19 @@ namespace MyApp.Api.Repositories
 
         public WordRepository(IConfiguration configuration)
         {
-            // Création du client MongoDB à partir de la configuration
+            // Crï¿½ation du client MongoDB ï¿½ partir de la configuration
             var client = new MongoClient(configuration["MongoDb:ConnectionString"]);
             var database = client.GetDatabase(configuration["MongoDb:Database"]);
             _words = database.GetCollection<Word>("Words");
         }
 
-        // Récupération asynchrone de tous les mots
+        // Rï¿½cupï¿½ration asynchrone de tous les mots
         public async Task<List<Word>> GetAllAsync()
         {
             return await _words.Find(_ => true).ToListAsync();
         }
 
-        // Récupération asynchrone par id
+        // Rï¿½cupï¿½ration asynchrone par id
         public async Task<Word?> GetByIdAsync(string id)
         {
             return await _words.Find(word => word.Id == id).FirstOrDefaultAsync();
@@ -41,6 +41,7 @@ namespace MyApp.Api.Repositories
         // Remplacement asynchrone du document
         public async Task UpdateAsync(string id, Word word)
         {
+            word.Id = id; // Correction : s'assurer que l'Id du mot correspond Ã  l'id passÃ©
             await _words.ReplaceOneAsync(w => w.Id == id, word);
         }
 

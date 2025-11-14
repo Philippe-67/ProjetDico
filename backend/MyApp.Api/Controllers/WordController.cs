@@ -107,6 +107,10 @@ namespace MyApp.Api.Controllers
             if (existing == null)
                 return NotFound($"Aucun mot trouvé avec l'id {id}");
 
+            // Préserver le UserId lors de la mise à jour
+            var userId = User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value;
+            word.UserId = userId;
+
             await _wordService.UpdateAsync(id, word);
             return NoContent();
         }

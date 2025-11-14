@@ -7,6 +7,7 @@
 
 import * as React from 'react';
 import { useState, useEffect, useCallback } from 'react';
+import { useNavigate } from 'react-router-dom';
 import WordCard from './WordCard';
 import { WordService } from '../services/wordService';
 import type { Word, LoadingState, WordListProps } from '../types';
@@ -25,6 +26,7 @@ const WordList: React.FC<WordListProps> = ({
   const [words, setWords] = useState<Word[]>([]); // Liste des mots typ�e
   const [loadingState, setLoadingState] = useState<LoadingState>('idle'); // �tat de chargement typ�
   const [error, setError] = useState<string | null>(null); // état d'erreur
+  const navigate = useNavigate();
 
   /**
    * Fonction pour charger les mots depuis l'API
@@ -75,11 +77,8 @@ const WordList: React.FC<WordListProps> = ({
    * Gestionnaire pour l'�dition d'un mot
    */
   const handleWordEdit = useCallback((word: Word): void => {
-    console.log('Edition du mot:', word);
-    // TODO: Impl�menter la logique d'�dition
-    // Peut ouvrir un modal ou naviguer vers une page d'�dition
-    handleWordSelect(word);
-  }, [handleWordSelect]);
+    navigate(`/modifier-mot/${word.id}`);
+  }, [navigate]);
 
   /**
    * Gestionnaire pour la suppression d'un mot
@@ -218,14 +217,15 @@ const WordList: React.FC<WordListProps> = ({
     <div className="word-list-container">
       {/* En-tête avec titre et statistiques */}
       <div className="word-list-header">
-        <h2> Dictionnaire Multilingue</h2>
-        <div className="word-stats">
+        <h2> cette liste contient :  </h2>
+        <h2 className="word-stats">
           <span className="word-count">
-            {filteredWords.length} mot{filteredWords.length > 1 ? 's' : ''} 
+            <h2> {filteredWords.length}  mot{filteredWords.length > 1 ? 's' : ''} </h2>
             {filteredWords.length !== words.length && (
-              <span className="filter-info"> sur {words.length}</span>
+              <span className="filter-info"> sur {words.length}</span> 
             )}
           </span>
+          
             <button 
             onClick={loadWords} 
             className="refresh-button" 
@@ -234,7 +234,7 @@ const WordList: React.FC<WordListProps> = ({
             >
             🔄 
             </button>
-        </div>
+        </h2>
       </div>
 
       {/* Liste des mots */}

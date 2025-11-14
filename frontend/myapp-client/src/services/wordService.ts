@@ -163,7 +163,7 @@ export class WordService {
    * @returns {Promise<Word>} Le mot mis � jour
    * @throws {ApiException} Si la mise � jour �choue
    */
-  static async updateWord(wordData: UpdateWordRequest): Promise<Word> {
+  static async updateWord(wordData: UpdateWordRequest): Promise<Word | void> {
     if (!wordData.id?.trim()) {
       throw new ApiException('L\'identifiant du mot est requis', 400);
     }
@@ -177,6 +177,10 @@ export class WordService {
         },
         body: JSON.stringify(wordData),
       });
+      if (response.status === 204) {
+        // No Content, modification réussie
+        return;
+      }
       return await this.handleResponse<Word>(response);
     } catch (error) {
       console.error('Erreur lors de la mise à jour du mot:', error);

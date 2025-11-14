@@ -6,7 +6,7 @@
 
 import * as React from 'react';
 import { useState } from 'react';
-import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
+import { BrowserRouter, Routes, Route, Navigate, useParams } from 'react-router-dom';
 import WordList from './components/WordList';
 import WordForm from './components/WordForm';
 import Notification from './components/Notification';
@@ -313,12 +313,44 @@ const App: React.FC = () => {
                 : <Navigate to="/login" replace />
             }
           />
+          {/* Route pour éditer un mot */}
+          <Route
+            path="/modifier-mot/:id"
+            element={
+              isAuthenticated
+                ? (
+                  <Layout 
+                    isAuthenticated={true}
+                    onHomeClick={handleHomeNavigation}
+                    onLearningClick={handleLearningNavigation}
+                    onLogoutClick={handleLogout}
+                  >
+                    <EditWordFormWrapper
+                      onWordCreated={handleWordCreated as () => void}
+                      onError={showNotification as (msg: string, type?: 'success' | 'error') => void}
+                    />
+                  </Layout>
+                )
+                : <Navigate to="/login" replace />
+            }
+          />
 
           <Route path="*" element={<Navigate to={isAuthenticated ? "/" : "/login"} replace />} />
         </Routes>
       </div>
     </BrowserRouter>
   );
+};
+
+// Wrapper pour WordForm en mode édition
+const EditWordFormWrapper: React.FC<{ onWordCreated: () => void; onError: (msg: string, type?: 'success' | 'error') => void }> = ({ onWordCreated, onError }) => {
+  const { id } = useParams();
+  const navigate = (window as any).navigate || ((path: string) => { window.location.href = path; });
+  const handleEditDone = () => {
+    onWordCreated();
+    navigate('/');
+  };
+  return <WordForm wordId={id} onWordCreated={handleEditDone} onError={onError} />;
 };
 
 export default App;
