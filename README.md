@@ -54,48 +54,49 @@ Options de test utiles :
 
 ### Prérequis
 - .NET 8 SDK
-- Node.js (v18+)
-- MongoDB (local ou distant)
 
-### Backend (API)
+# ProjetDico
+
+Application de dictionnaire multilingue avec traduction, composée d’un backend .NET 8 (API REST) et d’un frontend React + Vite.
+
+## 📦 Structure du projet
+
+```
+ProjetDico/
+├── backend/      # API .NET 8 + MongoDB
+├── frontend/     # Application React 19 + Vite
+├── .github/      # Workflows, templates, instructions Copilot
+├── docs/         # Documentation technique
+```
+
+## 🚀 Démarrage rapide
+
+### Backend
 ```bash
-# Naviguer vers le backend
 cd backend/MyApp.Api
-
-# Restaurer les dépendances
 dotnet restore
-
-# Démarrer l'API
 dotnet run
 ```
 
-L'API sera accessible sur `https://localhost:7XXX` avec Swagger UI.
-
-### Frontend (React)
+### Frontend
 ```bash
-# Naviguer vers le frontend
 cd frontend/myapp-client
-
-# Installer les dépendances
 npm install
-
-# Démarrer le serveur de développement
 npm run dev
 ```
 
-L'application sera accessible sur `http://localhost:5173`.
+## 📚 Documentation
 
-### Configuration MongoDB
+- [Instructions Copilot](./.github/copilot-instructions.md)
+- [Docs techniques](./docs/)
 
-Modifier `backend/MyApp.Api/appsettings.json` :
-```json
-{
-  "MongoDb": {
-    "ConnectionString": "mongodb://localhost:27017",
-    "Database": "VotreBaseDeDonnees"
-  }
-}
-```
+## 🤝 Contribution
+
+Voir [CONTRIBUTING.md](./CONTRIBUTING.md)
+
+## 📝 Licence
+
+Ce projet est sous licence MIT.
 
 ## 📡 API Endpoints
 

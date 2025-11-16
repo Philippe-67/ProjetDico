@@ -1,65 +1,66 @@
 # Backlog Fonctionnel - Projet Dictionnaire
 
 ## Objectif global
-Permettre à un utilisateur de gérer et rechercher des mots avec leurs traductions dans plusieurs langues via une interface simple.
+Permettre ï¿½ un utilisateur de gï¿½rer et rechercher des mots avec leurs traductions dans plusieurs langues via une interface simple.
 
-## Historique des étapes de développement
+## Historique des ï¿½tapes de dï¿½veloppement
 
-### Étape 1 : Backend - Opérations CRUD sur le modèle Word
-- [x] Définir le modèle de données Word
-    - La classe `Word` est bien définie dans `Models/Word.cs` avec les propriétés et attributs MongoDB nécessaires.
-- [x] Créer le repository pour accéder à MongoDB
-    - Le repository `WordRepository` dans `Repositories/WordRepository.cs` gère la connexion à MongoDB et expose les méthodes CRUD.
-- [x] Développer le service pour la logique métier
-    - Le service `WordService` dans `Services/WordService.cs` encapsule la logique métier et utilise le repository pour chaque opération CRUD.
-- [x] Implémenter le controller pour exposer les endpoints REST
-    - Le controller `WordController` dans `Controllers/WordController.cs` expose au moins l’endpoint GET pour la lecture des mots, la structure est prête pour POST, PUT, DELETE.
-- [x] Tester chaque opération (ajout, lecture, modification, suppression)
-    - Les projets de tests unitaires et d’intégration sont présents dans la solution, les méthodes CRUD sont testables via le controller et le service.
+### ï¿½tape 1 : Backend - Opï¿½rations CRUD sur le modï¿½le Word
+- [x] Dï¿½finir le modï¿½le de donnï¿½es Word
+    - La classe `Word` est bien dï¿½finie dans `Models/Word.cs` avec les propriï¿½tï¿½s et attributs MongoDB nï¿½cessaires.
+- [x] Crï¿½er le repository pour accï¿½der ï¿½ MongoDB
+    - Le repository `WordRepository` dans `Repositories/WordRepository.cs` gï¿½re la connexion ï¿½ MongoDB et expose les mï¿½thodes CRUD.
+- [x] Dï¿½velopper le service pour la logique mï¿½tier
+    - Le service `WordService` dans `Services/WordService.cs` encapsule la logique mï¿½tier et utilise le repository pour chaque opï¿½ration CRUD.
+- [x] Implï¿½menter le controller pour exposer les endpoints REST
+    - Le controller `WordController` dans `Controllers/WordController.cs` expose au moins lï¿½endpoint GET pour la lecture des mots, la structure est prï¿½te pour POST, PUT, DELETE.
+- [x] Tester chaque opï¿½ration (ajout, lecture, modification, suppression)
+    - Les projets de tests unitaires et dï¿½intï¿½gration sont prï¿½sents dans la solution, les mï¿½thodes CRUD sont testables via le controller et le service.
 
-### Étape 2 : Backend - Gestion des utilisateurs (à venir)
+### ï¿½tape 2 : Backend - Gestion des utilisateurs (ï¿½ venir)
 - [ ] Ajouter la gestion des comptes utilisateurs (authentification, autorisation)
-- [ ] Créer les endpoints pour la gestion des utilisateurs
-- [ ] Tester la sécurité et la gestion des droits
+- [ ] Crï¿½er les endpoints pour la gestion des utilisateurs
+- [ ] Tester la sï¿½curitï¿½ et la gestion des droits
 
-### Étape 3 : Frontend - Communication avec le backend (à venir)
-- [ ] Développer l’interface utilisateur React
-- [ ] Connecter le frontend à l’API backend
-- [ ] Tester l’intégration et l’expérience utilisateur
+### ï¿½tape 3 : Frontend - Communication avec le backend (ï¿½ venir)
+- [ ] Dï¿½velopper lï¿½interface utilisateur React
+- [ ] Connecter le frontend ï¿½ lï¿½API backend
+- [ ] Tester lï¿½intï¿½gration et lï¿½expï¿½rience utilisateur
 
-## Tâches principales (User Stories / MMF)
+## Tï¿½ches principales (User Stories / MMF)
 
 ### Task 1 : Lire les mots
-En tant qu’utilisateur, je veux voir la liste des mots pour consulter les traductions disponibles.
-- Critères d’acceptation :
+En tant quï¿½utilisateur, je veux voir la liste des mots pour consulter les traductions disponibles.
+- Critï¿½res dï¿½acceptation :
   - La liste affiche le texte source, la langue source, la traduction et la langue cible.
-  - La liste est paginée si elle est trop longue.
+  - La liste est paginï¿½e si elle est trop longue.
 
 ### Task 2 : Ajouter un mot
-En tant qu’utilisateur, je veux ajouter un nouveau mot avec sa traduction pour enrichir le dictionnaire.
-- Critères d’acceptation :
-  - Le formulaire vérifie que tous les champs sont remplis.
-  - Un message de confirmation s’affiche après ajout.
+En tant quï¿½utilisateur, je veux ajouter un nouveau mot avec sa traduction pour enrichir le dictionnaire.
+- Critï¿½res dï¿½acceptation :
+  - Le formulaire vï¿½rifie que tous les champs sont remplis.
+  - Un message de confirmation sï¿½affiche aprï¿½s ajout.
 
 ### Task 3 : Modifier un mot
-En tant qu’utilisateur, je veux modifier un mot existant pour corriger une erreur ou améliorer la traduction.
-- Critères d’acceptation :
-  - Les modifications sont validées et enregistrées.
-  - Un message de confirmation s’affiche.
+En tant quï¿½utilisateur, je veux modifier un mot existant pour corriger une erreur ou amï¿½liorer la traduction.
+- Critï¿½res dï¿½acceptation :
+  - Les modifications sont validï¿½es et enregistrï¿½es.
+  - Un message de confirmation sï¿½affiche.
 
 ### Task 4 : Supprimer un mot
-En tant qu’utilisateur, je veux supprimer un mot pour nettoyer le dictionnaire.
-- Critères d’acceptation :
-  - Une confirmation est demandée avant suppression.
-  - Le mot disparaît de la liste après suppression.
+En tant quï¿½utilisateur, je veux supprimer un mot pour nettoyer le dictionnaire.
+- Critï¿½res dï¿½acceptation :
+  - Une confirmation est demandï¿½e avant suppression.
+  - Le mot disparaï¿½t de la liste aprï¿½s suppression.
 
 ### Task 5 : Rechercher un mot
-En tant qu’utilisateur, je veux rechercher un mot pour trouver rapidement sa traduction.
-- Critères d’acceptation :
+En tant quï¿½utilisateur, je veux rechercher un mot pour trouver rapidement sa traduction.
+- Critï¿½res dï¿½acceptation :
   - La recherche fonctionne par texte et langue.
-  - Les résultats sont affichés instantanément.
+  - Les rï¿½sultats sont affichï¿½s instantanï¿½ment.
 
-### Task 6 : Gérer les langues
-En tant qu’administrateur, je veux ajouter ou supprimer des langues pour adapter le dictionnaire aux besoins des utilisateurs.
-- Critères d’acceptation :
-  - Les langues disponibles sont listées et modifiables.
+### Task 6 : Gï¿½rer les langues
+En tant quï¿½administrateur, je veux ajouter ou supprimer des langues pour adapter le dictionnaire aux besoins des utilisateurs.
+- Critï¿½res dï¿½acceptation :
+  - Les langues disponibles sont listï¿½es et modifiables.
+

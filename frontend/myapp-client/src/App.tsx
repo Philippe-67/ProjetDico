@@ -5,7 +5,7 @@
  */
 
 import * as React from 'react';
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { BrowserRouter, Routes, Route, Navigate, useParams } from 'react-router-dom';
 import WordList from './components/WordList';
 import WordForm from './components/WordForm';
@@ -27,7 +27,7 @@ type AppState = 'list' | 'modeSelection' | 'learning' | 'results';
  * Composant principal de l'application
  */
 const App: React.FC = () => {
-  const [isAuthenticated, setIsAuthenticated] = useState<boolean>(() => !!localStorage.getItem('jwt'));
+  const [isAuthenticated, setIsAuthenticated] = useState<boolean>(false);
   const [showLogin, setShowLogin] = useState(true);
   const [notification, setNotification] = useState<{ message: string; type?: 'success' | 'error' } | null>(null);
   const [refreshFlag, setRefreshFlag] = useState(0);
@@ -37,6 +37,44 @@ const App: React.FC = () => {
   const [wordsForLearning, setWordsForLearning] = useState<Word[]>([]);
   const [filteredWords, setFilteredWords] = useState<Word[]>([]);
   const [learningResults, setLearningResults] = useState<{ score: number; total: number } | null>(null);
+
+  // Vérification sécurisée du token JWT au démarrage
+  useEffect(() => {
+    const validateToken = async () => {
+      const token = localStorage.getItem('jwt');
+      if (!token) {
+        setIsAuthenticated(false);
+        return;
+      }
+
+      try {
+        // Vérifier la validité du token auprès de l'API
+        const response = await fetch('http://localhost:7239/api/word', {
+          method: 'GET',
+          headers: {
+            'Authorization': `Bearer ${token}`,
+            'Content-Type': 'application/json'
+          }
+        });
+
+        if (response.ok) {
+          // Token valide
+          setIsAuthenticated(true);
+        } else {
+          // Token invalide ou expiré
+          localStorage.removeItem('jwt');
+          setIsAuthenticated(false);
+        }
+      } catch (error) {
+        // Erreur réseau ou serveur - considérer comme non authentifié pour la sécurité
+        console.error('Erreur lors de la validation du token:', error);
+        localStorage.removeItem('jwt');
+        setIsAuthenticated(false);
+      }
+    };
+
+    validateToken();
+  }, []);
 
   const showNotification = (message: string, type?: 'success' | 'error') => {
     setNotification({ message, type });

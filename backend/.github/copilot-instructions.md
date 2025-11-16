@@ -1,5 +1,4 @@
 # Instructions Copilot - Projet Dictionnaire
-
 ## 🎯 Vue d'ensemble du projet
 Ce projet est une application de dictionnaire avec traduction, composée d'une API .NET 8 et d'un frontend React + Vite. L'application permet de gérer des mots avec leurs traductions entre différentes langues.
 

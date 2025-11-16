@@ -1,30 +1,36 @@
 
-# MyApp - Frontend
 
-## Description
+# Frontend – myapp-client
 
-Ce dossier contient l’application cliente (frontend) de MyApp, développée avec React et Vite. Elle permet aux utilisateurs d’interagir avec l’API backend et d’afficher les données de manière conviviale.
+Application React 19 + Vite pour l’interface utilisateur du dictionnaire.
 
-## Architecture
+## ⚙️ Installation
 
-- **Frontend (ce projet)** : Application React qui consomme l’API backend.
-- **Backend** : API REST (voir dossier backend) qui fournit les données et la logique métier.
+```bash
+cd frontend/myapp-client
+npm install
+```
 
-## Installation et lancement
+## 🚀 Lancement
 
-1. Cloner le dépôt
-2. Ouvrir le dossier `frontend/myapp-client`
-3. Installer les dépendances :
-	```sh
-	npm install
-	```
-4. Lancer l’application en développement :
-	```sh
-	npm run dev
-	```
-5. Accéder à l’application dans le navigateur (l’URL s’affiche dans la console, ex : http://localhost:5173)
+```bash
+npm run dev
+```
 
-## Notes
+- Accès par défaut : http://localhost:5173
 
-- Le frontend communique avec l’API backend via des requêtes HTTP.
-- Adapter l’URL de l’API dans le code si besoin (selon l’environnement de développement ou de production).
+## 📂 Structure
+
+- `src/` : Composants React, hooks, assets
+- `public/` : Fichiers statiques
+
+## 🧪 Tests
+
+```bash
+npm run lint
+```
+
+## 🔗 Documentation
+
+- [Instructions Copilot](../../.github/copilot-instructions.md)
+- [Docs techniques frontend](../../docs/frontend.md)
