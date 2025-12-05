@@ -33,10 +33,15 @@ const QuizMode: React.FC<QuizModeProps> = ({ words, onComplete, onExit }) => {
     if (!currentWord) return;
 
     const correctAnswer = currentWord.targetText;
-    const wrongAnswers = words
+    
+    // Filtre les mauvaises réponses possibles
+    const possibleWrongAnswers = words
       .filter(w => w.id !== currentWord.id && w.targetLanguage === currentWord.targetLanguage)
-      .map(w => w.targetText)
-      .slice(0, 3);
+      .map(w => w.targetText);
+    
+    // Mélange AVANT de prendre 3 éléments pour avoir des propositions différentes à chaque fois
+    const shuffledWrongAnswers = possibleWrongAnswers.sort(() => Math.random() - 0.5);
+    const wrongAnswers = shuffledWrongAnswers.slice(0, 3);
 
     // Si pas assez de mauvaises réponses, en générer quelques-unes
     while (wrongAnswers.length < 3) {
@@ -48,7 +53,7 @@ const QuizMode: React.FC<QuizModeProps> = ({ words, onComplete, onExit }) => {
       ...wrongAnswers.map(text => ({ text, isCorrect: false }))
     ];
 
-    // Mélange les options
+    // Mélange les options pour positionner aléatoirement la bonne réponse
     const shuffledOptions = allOptions.sort(() => Math.random() - 0.5);
     setOptions(shuffledOptions);
     setSelectedOption(null);
