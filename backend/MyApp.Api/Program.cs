@@ -31,7 +31,12 @@ namespace MyApp.Api
             {
                 options.AddPolicy("AllowFrontend", policy =>
                 {
-                    policy.WithOrigins("http://localhost:5173")
+                    // Accepte les origines de développement et de conteneur
+                    policy.WithOrigins(
+                        "http://localhost:5173",    // Dev Vite
+                        "http://localhost",         // Docker frontend (port 80)
+                        "http://localhost:80"       // Docker frontend explicite
+                    )
                           .AllowAnyHeader()
                           .AllowAnyMethod();
                 });
@@ -59,7 +64,8 @@ namespace MyApp.Api
             var app = builder.Build();
 
             // On configure le pipeline HTTP
-            if (app.Environment.IsDevelopment())
+            // Swagger activé en développement ET en production (pour tests dans Docker)
+            if (app.Environment.IsDevelopment() || app.Environment.IsProduction())
             {
                 app.UseSwagger();
                 app.UseSwaggerUI();
@@ -67,7 +73,13 @@ namespace MyApp.Api
 
             // Utilisation de la politique CORS (doit être avant UseHttpsRedirection)
             app.UseCors("AllowFrontend");
-            app.UseHttpsRedirection();
+            
+            // HTTPS redirection seulement en développement
+            if (!app.Environment.IsProduction())
+            {
+                app.UseHttpsRedirection();
+            }
+            
             app.UseAuthentication();
             app.UseAuthorization();
 

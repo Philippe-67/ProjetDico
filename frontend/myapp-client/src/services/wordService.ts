@@ -8,8 +8,12 @@ import type { Word, CreateWordRequest, UpdateWordRequest, ApiError } from '../ty
 
 // Configuration de l'URL de base de l'API
 // En développement, l'API tourne généralement sur le port 7238 (HTTPS) ou 5238 (HTTP)
-//const API_BASE_URL = 'https://localhost:5238/api';
-export const API_BASE_URL = 'http://localhost:7239/api';
+// En production (Docker), le frontend accède au backend via window.location.hostname:7239
+const API_URL = import.meta.env.VITE_API_URL || 
+  (window.location.hostname === 'localhost' 
+    ? 'http://localhost:7239/api'
+    : `http://${window.location.hostname}:7239/api`);
+export const API_BASE_URL = API_URL;
 
 /**
  * Classe d'erreur personnalis�e pour les erreurs API

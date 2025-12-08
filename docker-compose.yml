@@ -1,0 +1,101 @@
+# ============================================================================
+# Docker Compose - Orchestration complète (Compatible Podman Desktop)
+# ============================================================================
+
+services:
+  # ===== Base de données MongoDB =====
+  mongodb:
+    image: mongo:7.0
+    container_name: myapp-mongodb
+    restart: unless-stopped
+    
+    ports:
+      - "27017:27017"
+    
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: ${MONGO_USER:-admin}
+      MONGO_INITDB_ROOT_PASSWORD: ${MONGO_PASSWORD:-password123}
+      MONGO_INITDB_DATABASE: ${MONGO_DB:-MyAppDbWord}
+    
+    volumes:
+      - mongodb_data:/data/db
+      - mongodb_config:/data/configdb
+    
+    networks:
+      - myapp-network
+    
+    # Vérification de santé MongoDB
+    # healthcheck:
+    #   test: ["CMD", "mongosh", "--eval", "db.adminCommand('ping')"]
+    #   interval: 10s
+    #   timeout: 5s
+    #   retries: 5
+    #   start_period: 30s
+
+  # ===== API Backend .NET 8 =====
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    
+    container_name: myapp-backend
+    restart: unless-stopped
+    
+    ports:
+      - "5000:5000"
+    
+    environment:
+      ASPNETCORE_ENVIRONMENT: ${ASPNETCORE_ENV:-Production}
+      ASPNETCORE_URLS: http://+:5000
+      MongoDb__ConnectionString: mongodb://${MONGO_USER:-admin}:${MONGO_PASSWORD:-password123}@mongodb:27017
+      MongoDb__Database: ${MONGO_DB:-MyAppDbWord}
+    
+    depends_on:
+      mongodb:
+        condition: service_healthy
+    
+    networks:
+      - myapp-network
+    
+    # Vérification de santé du backend
+    # healthcheck:
+    #   test: ["CMD", "curl", "-f", "http://localhost:5000/swagger/index.html"]
+    #   interval: 15s
+    #   timeout: 10s
+    #   retries: 3
+    #   start_period: 20s
+
+  # ===== Frontend React + Nginx =====
+  frontend:
+    build:
+      context: ./frontend/myapp-client
+      dockerfile: Dockerfile
+    
+    container_name: myapp-frontend
+    restart: unless-stopped
+    
+    ports:
+      - "8080:8080"
+    
+    depends_on:
+      backend:
+        condition: service_healthy
+    
+    networks:
+      - myapp-network
+
+# ===== Volumes pour la persistance des données =====
+volumes:
+  mongodb_data:
+    driver: local
+    name: myapp_mongodb_data
+    
+  mongodb_config:
+    driver: local
+    name: myapp_mongodb_config
+
+# ===== Réseau pour la communication inter-conteneurs =====
+networks:
+  myapp-network:
+    driver: bridge
+    name: myapp_network
