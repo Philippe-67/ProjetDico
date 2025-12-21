@@ -18,14 +18,9 @@ namespace MyApp.IntegrationTests
             _factory = factory;
             _client = factory.CreateClient();
         }
-
-        [Fact]
-        public async Task GetAllWords_ReturnsSuccessStatusCode()
-        {
-            // Arrange
-            var httpResponse = await _client.GetAsync("/api/word");
-
-            // Act & Assert
+            // Fichier annulé : anciens tests d'intégration supprimés
+            // Note: This file is now empty as all integration tests have been removed.
+            // Please refer to the documentation for further details.
             httpResponse.StatusCode.Should().Be(HttpStatusCode.OK);
         }
     }

@@ -49,7 +49,12 @@ const App: React.FC = () => {
 
       try {
         // Vérifier la validité du token auprès de l'API
-        const response = await fetch('http://localhost:7239/api/word', {
+        // Utiliser l'URL relative pour fonctionner en Docker
+        const apiUrl = window.location.hostname === 'localhost' && window.location.port !== '8080'
+          ? 'http://localhost:5000/api/word'
+          : '/api/word';
+        
+        const response = await fetch(apiUrl, {
           method: 'GET',
           headers: {
             'Authorization': `Bearer ${token}`,

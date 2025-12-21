@@ -8,6 +8,9 @@ namespace MyApp.Api.Interfaces
     {
         Task<User?> GetByUsernameAsync(string username);
         Task<User?> GetByIdAsync(string id);
+        Task<List<User>> GetAllAsync();
         Task CreateAsync(User user);
+        Task<bool> UpdateAsync(string id, User user);
+        Task<bool> DeleteAsync(string id);
     }
 }

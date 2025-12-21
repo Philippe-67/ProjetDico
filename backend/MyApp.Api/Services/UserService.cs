@@ -1,6 +1,7 @@
 using System.Security.Cryptography;
 using System.Text;
 using System.Threading.Tasks;
+using System.Collections.Generic;
 using MyApp.Api.Models;
 using MyApp.Api.Interfaces;
 
@@ -32,6 +33,45 @@ namespace MyApp.Api.Services
             if (user == null) return null;
             if (user.PasswordHash != HashPassword(password)) return null;
             return user;
+        }
+
+        public async Task<User?> GetByIdAsync(string id)
+        {
+            return await _userRepository.GetByIdAsync(id);
+        }
+
+        public async Task<List<User>> GetAllAsync()
+        {
+            return await _userRepository.GetAllAsync();
+        }
+
+        public async Task<bool> UpdateAsync(string id, string? newUsername, string? newPassword)
+        {
+            var user = await _userRepository.GetByIdAsync(id);
+            if (user == null) return false;
+
+            // Mettre à jour le nom d'utilisateur si fourni
+            if (!string.IsNullOrWhiteSpace(newUsername))
+            {
+                // Vérifier que le nouveau nom n'est pas déjà pris
+                var existing = await _userRepository.GetByUsernameAsync(newUsername);
+                if (existing != null && existing.Id != id)
+                    return false;
+                user.Username = newUsername;
+            }
+
+            // Mettre à jour le mot de passe si fourni
+            if (!string.IsNullOrWhiteSpace(newPassword))
+            {
+                user.PasswordHash = HashPassword(newPassword);
+            }
+
+            return await _userRepository.UpdateAsync(id, user);
+        }
+
+        public async Task<bool> DeleteAsync(string id)
+        {
+            return await _userRepository.DeleteAsync(id);
         }
 
         private string HashPassword(string password)

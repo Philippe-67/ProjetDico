@@ -35,10 +35,11 @@ namespace MyApp.Api
                     policy.WithOrigins(
                         "http://localhost:5173",    // Dev Vite
                         "http://localhost",         // Docker frontend (port 80)
-                        "http://localhost:80"       // Docker frontend explicite
+                        "http://localhost:8080"       // Docker frontend explicite
                     )
                           .AllowAnyHeader()
-                          .AllowAnyMethod();
+                          .AllowAnyMethod()
+                          .AllowCredentials();
                 });
             });
 
@@ -62,6 +63,11 @@ namespace MyApp.Api
             });
 
             var app = builder.Build();
+
+            // Endpoint de santé pour les healthchecks Docker (accessible sans authentification)
+            app.MapGet("/health", () => Results.Ok(new { status = "healthy", timestamp = DateTime.UtcNow }))
+                .WithName("Health")
+                .AllowAnonymous();
 
             // On configure le pipeline HTTP
             // Swagger activé en développement ET en production (pour tests dans Docker)

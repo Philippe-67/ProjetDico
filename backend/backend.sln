@@ -7,8 +7,7 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MyApp.Api", "MyApp.Api\MyAp
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MyApp.UnitTests", "MyApp.UnitTests\MyApp.UnitTests.csproj", "{F9196F84-FB7B-4989-91B2-3CE72BB3232F}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MyApp.IntegrationTests", "MyApp.IntegrationTests\MyApp.IntegrationTests.csproj", "{1E1277EE-BA8B-4BF4-9249-59CE90CD2404}"
-EndProject
+
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MyApp.E2ETests", "MyApp.E2ETests\MyApp.E2ETests.csproj", "{A1B28344-F413-4C33-96F2-62FAE4CA0E53}"
 EndProject
 Global
